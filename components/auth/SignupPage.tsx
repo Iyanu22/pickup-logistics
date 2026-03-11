@@ -52,8 +52,33 @@ export default function SignupPage() {
             <label className="text-sm font-medium text-gray-700">
               Select your country
             </label>
-            <select className="border border-gray-300 rounded px-3"></select>
+            <select className="border border-gray-300 rounded px-3">
+              <option value="">Select your country</option>
+              <option value="ng">Nigeria</option>
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+            </select>
           </div>
+          <InputField label="Enter password" type="password" />
+          <InputField label="Confirm password" type="password"/>
+          {/* Terms and Conditions */}
+          <label className="flex items-center gap-2 text-xs text-gray-500">
+            <input type="checkbox" className="accent-orange-500" />
+            I agree to the {" "}
+            <a href="#" className="text-orange-500 underline">Terms of Service</a> {" "} and {" "}
+            <a href="#" className="text-orange-500 underline">Privacy Policy</a>
+          </label>
+          {/* Submit Button */}
+          <button className="w-full bg-orange-500 text-white py-3 rounded font-medium hover:bg-orange-600 transition">Create Account</button>
+        {/* horizontal line */}
+        <div className="flex items-center gap-3 text-xs text-gray-400">
+          <hr className="flex-1" /> OR CONTINUE WITH <hr className="flex-1"/>
+        </div>
+        {/* button for google */}
+        <button className="w-full border border-gray-300 py-2 rounded flex items-center justify-center gap-2 text-sm hover:bg-gray-50">
+          <img src="https://www.google.com/favicon.ico"/>
+
+        </button>
         </div>
       </div>
     </div>
