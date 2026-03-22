@@ -18,15 +18,18 @@
 // };
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+// import SignupPage from "@/components/auth/SignupPage";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <Navbar />
+        {/* <SignupPage /> */}
 
         {children}
       </body>

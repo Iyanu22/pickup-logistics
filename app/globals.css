@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/* @import "shadcn/tailwind.css"; */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -96,6 +96,11 @@
 }
 
 @theme inline {
+   --color-accent-color: var(--accent-color); 
+   --color-primary-color: var(--primary-color); 
+   --color-secondary-color: var(--secondary-color);
+   --color-neutral-color: var(--neutral-color);
+   --color-white-color: var(--white-color);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

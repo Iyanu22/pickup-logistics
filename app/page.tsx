@@ -1,7 +1,5 @@
-import React from "react";
+// import SignupPage from "@/components/auth/SignupPage"
 
-const page = () => {
-  return <div></div>;
-};
-
-export default page;
+export default function Home() {
+  //   return <SignupPage />
+}

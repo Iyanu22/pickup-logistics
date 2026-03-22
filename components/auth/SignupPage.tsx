@@ -1,17 +1,47 @@
 "use client";
 import { useState } from "react";
-import Navbar from "../Navbar";
+import Image from "next/image";
+import Link from "next/link";
+import { InputField } from "@/components/ui/InputField";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { signupSchema, SignupFormData } from "@/lib/validations/signup";
+import  Button from "../ui/AuthButton";
+// import Navbar from "../Navbar";
 
 type Role = "individual" | "ecommerce" | "smedan";
 export default function SignupPage() {
   const [role, setRole] = useState<Role>("ecommerce");
+  //new code
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      homeAddress: "",
+      zipCode: "",
+      terms: false,
+      password: "",
+      confirmPassword: "",
+      country: "",
+    },
+  });
+  const onSubmit = (data: SignupFormData) => {
+    console.log("submitted data", data); //api immoortation later
+  };
+  console.log("form error", errors);
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
+      {/* <Navbar /> */}
       <div className="max-w-md mx-auto mt-10 px-4 pb-20">
         {/* Heading */}
-        <h1 className="text-2xl font-bold text-gray-800">Create Account</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <h1 className="text-3xl font-bold text-gray-800">Create Account</h1>
+        <p className="text-base text-gray-500 mt-1">
           Start managing your shipments more efficiently today.
         </p>
         {/* Role Selector */}
@@ -36,68 +66,122 @@ export default function SignupPage() {
           ))}
         </div>
         {/* Form page*/}
-        <div className="flex flex-col gap-4 mt-6">
-          <InputField label="Full name" />
-          <InputField label="Email address" type="email" />
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-4 mt-6"
+        >
+          <InputField
+            label="Full name"
+            name="fullName"
+            register={register}
+            error={errors.fullName}
+          />
+          <InputField
+            label="Email address"
+            type="email"
+            name="email"
+            register={register}
+            error={errors.email}
+          />
 
-          {/* Double columns */}
-          <div className="grid grid-cols-2 gap-4">
-            <InputField label="Phone number" type="tel" />
-            <InputField label="Company Name" />
-          </div>
-          <InputField label="Home Address" />
-          <InputField label="Zip or postal code" />
+          <InputField
+            label="Phone number"
+            type="tel"
+            name="phone"
+            register={register}
+            error={errors.phone}
+          />
+
+          <InputField
+            label="Home Address"
+            name="homeAddress"
+            register={register}
+            error={errors.homeAddress}
+          />
+          <InputField
+            label="Zip or postal code"
+            name="zipCode"
+            register={register}
+            error={errors.zipCode}
+          />
           {/* Dropdown List for Country */}
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-700">
               Select your country
             </label>
-            <select className="border border-gray-300 rounded px-3">
+            <select
+              {...register("country")}
+              className="border-2 border-black rounded-md px-3 h-10"
+            >
               <option value="">Select your country</option>
               <option value="ng">Nigeria</option>
               <option value="us">United States</option>
               <option value="uk">United Kingdom</option>
             </select>
           </div>
-          <InputField label="Enter password" type="password" />
-          <InputField label="Confirm password" type="password"/>
+          <InputField
+            label="Enter password"
+            type="password"
+            name="password"
+            register={register}
+            error={errors.password}
+          />
+          <InputField
+            label="Confirm password"
+            type="password"
+            name="confirmPassword"
+            register={register}
+            error={errors.confirmPassword}
+          />
+         
           {/* Terms and Conditions */}
           <label className="flex items-center gap-2 text-xs text-gray-500">
-            <input type="checkbox" className="accent-orange-500" />
-            I agree to the {" "}
-            <a href="#" className="text-orange-500 underline">Terms of Service</a> {" "} and {" "}
-            <a href="#" className="text-orange-500 underline">Privacy Policy</a>
+            <input
+              type="checkbox"
+              {...register("terms")}
+              className="accent-orange-500"
+            />
+            I agree to the{" "}
+            <a href="#" className="text-accent-color underline">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="#" className="text-accent-color underline">
+              Privacy Policy
+            </a>
           </label>
+          {errors.terms && (
+            <p className="text-red-500 text-xs">{errors.terms.message}</p>
+          )}
           {/* Submit Button */}
-          <button className="w-full bg-orange-500 text-white py-3 rounded font-medium hover:bg-orange-600 transition">Create Account</button>
-        {/* horizontal line */}
-        <div className="flex items-center gap-3 text-xs text-gray-400">
-          <hr className="flex-1" /> OR CONTINUE WITH <hr className="flex-1"/>
-        </div>
-        {/* button for google */}
-        <button className="w-full border border-gray-300 py-2 rounded flex items-center justify-center gap-2 text-sm hover:bg-gray-50">
-          <img src="https://www.google.com/favicon.ico"/>
-
-        </button>
-        </div>
+          <Button label="Create Account" type="submit" variant="primary" fullWidth />
+          {/* <button className="w-full bg-accent-color text-white-color py-1.5 rounded-md font-medium hover:bg-orange-600 transition cursor-pointer">
+            Create Account
+          </button> */}
+          {/* horizontal line */}
+          <div className="flex items-center gap-3 text-xs text-gray-400">
+            <hr className="flex-1 border-accent-color" /> OR CONTINUE WITH{" "}
+            <hr className="flex-1 border-accent-color" />
+          </div>
+          {/* button for google */}
+          <button className="w-full border-2 border-accent-color rounded-md py-1.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 overflow-hidden">
+            <Image
+              src="https://www.google.com/favicon.ico"
+              width={16}
+              height={16}
+              alt="google-icon"
+            />
+            Google
+          </button>
+          {/* link for login */}
+          <p className="text-center text-sm">
+            Already have an account?{" "}
+            <Link href="./login" className=" text-accent-color">
+              log in here
+            </Link>
+          </p>
+        </form>
       </div>
     </div>
   );
-  function InputField({
-    label,
-    type = "text",
-  }: {
-    label: string;
-    type?: string;
-  }) {
-    return (
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-gray-700">{label}</label>
-        <input
-          type={type}
-          className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
-        />
-      </div>
-    );
-  }
 }
