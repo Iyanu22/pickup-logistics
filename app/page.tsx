@@ -1,5 +1,6 @@
-// import SignupPage from "@/components/auth/SignupPage"
+import HomePage from "@/components/home/HomePage";
+
 
 export default function Home() {
-  //   return <SignupPage />
+  return <HomePage />
 }
