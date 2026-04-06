@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-// import "./globals.css";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
+import { Inter } from "next/font/google";
+import "./globals.css";
+
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,13 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LogisticsPro",
-  description: "Ship locally and internationally with LogisticsPro",
   icons: "/icons/favicon.svg"
-};
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-// import SignupPage from "@/components/auth/SignupPage";
+}
+
 
 export default function RootLayout({
   children,
@@ -29,9 +22,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <Navbar />
-        {/* <SignupPage /> */}
-
         {children}
       </body>
     </html>

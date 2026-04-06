@@ -1,9 +1,8 @@
 "use client";
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { motion, useAnimation } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules';
 
 
@@ -99,7 +98,11 @@ const OnboardingPage = () => {
                 <div
                     className='bg-primary absolute h-screen top-0 w-full'
                 >
-                    <div className="relative flex flex-col lg:flex-row items-center justify-between z-10">
+                    <div 
+                        className={`relative w-full flex flex-col lg:flex-row 
+                            items-center justify-between z-10
+                        `}
+                    >
                         <div className='flex flex-col items-center md:items-start mx-20 mt-10 lg:mt-20'>
                             <div 
                                 className={`flex flex-row items-center justify-center gap-3 py-3 
@@ -173,7 +176,7 @@ const OnboardingPage = () => {
                             width={280}
                             height={200}
                             alt='Arrow Right'
-                            className='h-100 object-contain mt-20'
+                            className='h-100 object-contain mt-5=3'
                         />
                     </div>
                 </div>
