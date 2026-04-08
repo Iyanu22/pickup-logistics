@@ -58,6 +58,12 @@
     background-position: center;
   }
 
+  .track-hero {
+    background-image: url('/images/track-hero.webp');
+    background-size: cover;
+    background-position: center;
+  }
+
   .heading-1 {
     @apply text-white text-[36px] md:text-[48px] font-bold
   }

@@ -1,4 +1,4 @@
-import OnboardingPage from "@/components/onboarding/OnboardingPage"
+import OnboardingPage from "@/components/clients/onboarding/OnboardingPage"
 
 const page = () => {
   return (

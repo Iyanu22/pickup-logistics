@@ -6,9 +6,10 @@ import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  {label: "Home", href: "#"},
+  {label: "Home", href: "/"},
   {label: "Services", href: "#"},
-  {label: "Track Shipment", href: "#"},
+  {label: "Schedule Pickup", href: "schedule-pickup"},
+  {label: "Track Shipment", href: "track-shipment"},
   {label: "Pricing", href: "#"},
   {label: "About", href: "#"},
 ]

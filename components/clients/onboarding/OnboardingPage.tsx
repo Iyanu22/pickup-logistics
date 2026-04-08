@@ -11,12 +11,12 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { fadeIn, zoomIn } from '@/utils/motion';
-import ArrowRight from '../../public/icons/arrow-right.svg';
-import Clock from '../../public/icons/Clock.svg';
-import Truck from '../../public/icons/Truck.svg';
-import Deliver from '../../public/icons/Deliver.svg';
-import Arrow18 from '../../public/icons/Arrow 18.svg';
-import Arrow19 from '../../public/icons/Arrow 19.svg';
+import ArrowRight from '../../../public/icons/arrow-right.svg';
+import Clock from '../../../public/icons/Clock.svg';
+import Truck from '../../../public/icons/Truck.svg';
+import Deliver from '../../../public/icons/Deliver.svg';
+import Arrow18 from '../../../public/icons/Arrow 18.svg';
+import Arrow19 from '../../../public/icons/Arrow 19.svg';
 
 
 const OnboardingPage = () => {

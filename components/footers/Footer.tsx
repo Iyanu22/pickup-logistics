@@ -13,12 +13,12 @@ import SendIcon from '../../public/icons/newsletter-icon.svg';
 const Footer = () => {
   return (
     <div
-        className={`w-full bg-primary border-top-2 border-[#3B82F6]
+        className={`w-full bg-primary border-t-2 border-t-[#3B82F6]
             pt-15 pb-33.75 px-4 lg:px-10
         `}
     >
         <div 
-            className={`max-w-360 w-full bg-primary border-top-2 border-[#3B82F6]
+            className={`max-w-360 w-full
                 flex flex-col lg:flex-row gap-10 lg:gap-17.5 mx-auto
             `}
         >
