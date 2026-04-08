@@ -8,6 +8,8 @@
   --primary-color: #060C1C;
   --secondary-color: #2F4BB2;
   --accent-color: #F97316;
+  --stat-color: #1E3A8A;
+  --statcard-color: #0E1A39;
   --neutral-color: #F3F4F6;
   --white-color: #ffffff;
   --background: oklch(1 0 0);
@@ -96,6 +98,8 @@
 }
 
 @theme inline {
+   --color-stat-color: var(--stat-color);
+  --color-statcard-color: var(--statcard-color);
    --color-accent-color: var(--accent-color); 
    --color-primary-color: var(--primary-color); 
    --color-secondary-color: var(--secondary-color);

@@ -6,6 +6,9 @@ interface ButtonProps {
   variant?: "primary" | "outline" | "google" | "forgot"
   className?: string
   fullWidth?: boolean
+  isLoading?: boolean     
+  loadingText?: string     
+  disabled?: boolean 
 }
 
 export default function Button({
@@ -15,8 +18,11 @@ export default function Button({
   variant = "primary",
   className = "",
   fullWidth = false,
+   isLoading = false,        
+  loadingText,              
+  disabled = false
 }: ButtonProps) {
-  const baseClass = "py-2 rounded-md font-medium transition cursor-pointer"
+  const baseClass = "py-2 rounded-md font-medium transition cursor-pointer disabled:opacity-50"
   
   const variants = {
     primary: "bg-accent-color text-white hover:bg-orange-600",
@@ -31,7 +37,7 @@ export default function Button({
       onClick={onClick}
       className={`${baseClass} ${variants[variant]} ${fullWidth ? "w-full" : "px-4"} ${className}`}
     >
-      {label}
+      {isLoading ? (loadingText || "Loading...") : label}
     </button>
   )
 }

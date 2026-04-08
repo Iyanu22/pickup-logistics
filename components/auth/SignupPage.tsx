@@ -7,10 +7,15 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, SignupFormData } from "@/lib/validations/signup";
 import  Button from "../ui/AuthButton";
+import { registerUser } from "@/lib/api/auth"
+import { useRouter } from "next/navigation"
 // import Navbar from "../Navbar";
 
 type Role = "individual" | "ecommerce" | "smedan";
 export default function SignupPage() {
+    const router = useRouter()
+  const [serverError, setServerError] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
   const [role, setRole] = useState<Role>("ecommerce");
   //new code
   const {
@@ -31,10 +36,34 @@ export default function SignupPage() {
       country: "",
     },
   });
-  const onSubmit = (data: SignupFormData) => {
-    console.log("submitted data", data); //api immoortation later
-  };
-  console.log("form error", errors);
+  const onSubmit = async (data: SignupFormData) => {
+     setIsLoading(true)
+    setServerError("")
+
+    try {
+       console.log("Sending data:", data) 
+      // store email for OTP page
+      localStorage.setItem("pendingEmail", data.email)
+
+      const response = await registerUser({
+        fullName: data.fullName,
+        email: data.email,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+        phoneNumber: data.phone,
+        role: "customer",
+      })
+      console.log("API response:", response) 
+      // redirect to OTP page on success
+      router.push("/verify-otp")
+
+    } catch (error) {
+      console.log("Error:", error)  
+      setServerError(error instanceof Error ? error.message : "Something went wrong")
+    } finally {
+      setIsLoading(false)
+    }
+  }
   return (
     <div className="min-h-screen bg-white">
       {/* <Navbar /> */}
@@ -68,8 +97,13 @@ export default function SignupPage() {
         {/* Form page*/}
         <form
           onSubmit={handleSubmit(onSubmit)}
+          
           className="flex flex-col gap-4 mt-6"
         >
+          {/* show server error */}
+      {serverError && (
+        <p className="text-red-500 text-sm text-center mb-4">{serverError}</p>
+      )}
           <InputField
             label="Full name"
             name="fullName"
@@ -154,7 +188,8 @@ export default function SignupPage() {
             <p className="text-red-500 text-xs">{errors.terms.message}</p>
           )}
           {/* Submit Button */}
-          <Button label="Create Account" type="submit" variant="primary" fullWidth />
+          <Button label="Create Account" type="submit" variant="primary" fullWidth isLoading={isLoading}
+  loadingText="Creating account..."/>
           {/* <button className="w-full bg-accent-color text-white-color py-1.5 rounded-md font-medium hover:bg-orange-600 transition cursor-pointer">
             Create Account
           </button> */}

@@ -1,14 +1,20 @@
 "use client"
+
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema, LoginFormData } from "@/lib/validations/login"
 import { InputField } from "../ui/InputField";
 import Link from "next/link";
 import Image from "next/image";
-
+import { useRouter } from "next/navigation"
 import Button from "../ui/AuthButton";
+import { loginUser } from "@/lib/api/auth"
 
 export default function LoginForm() {
+  const router = useRouter()
+  const [serverError, setServerError] = useState("")   
+  const [isLoading, setIsLoading] = useState(false)
   const{
     register,
     handleSubmit,
@@ -17,10 +23,19 @@ export default function LoginForm() {
     resolver: zodResolver(loginSchema)
 
   })
-  const onSubmit = (data: LoginFormData) => {
-    console.log(data)
-    
-    //API call goes here later
+  const onSubmit = async (data: LoginFormData) => {
+    setIsLoading(true)
+    setServerError("")
+
+    try {
+      const response = await loginUser(data)
+      localStorage.setItem("token", response.token)
+      router.push("/admin")
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : "Invalid email or password")
+    } finally {
+      setIsLoading(false)
+    }
   }
   
     return (
@@ -60,7 +75,8 @@ export default function LoginForm() {
       {/* <button className="w-full bg-accent-color text-white-color py-3 rounded font-medium hover:bg-orange-600 transition cursor-pointer">
         Log In
       </button> */}
-      <Button label="Log In" type="submit" variant="primary" fullWidth />
+      <Button label="Log In" type="submit" variant="primary" fullWidth isLoading={isLoading}
+  loadingText="Logging in..."/>
 
       {/* horizontal line */}
       <div className="flex items-center gap-3 text-xs text-gray-400  mt-6">
