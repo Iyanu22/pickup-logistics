@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --earnings-card-bg: #202E53;
   --primary-color: #060C1C;
   --secondary-color: #2F4BB2;
   --accent-color: #F97316;
@@ -98,6 +99,7 @@
 }
 
 @theme inline {
+  --color-earnings-card-bg: var(--earnings-card-bg);
    --color-stat-color: var(--stat-color);
   --color-statcard-color: var(--statcard-color);
    --color-accent-color: var(--accent-color); 

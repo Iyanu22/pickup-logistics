@@ -24,6 +24,7 @@ export async function registerUser(data: {
     body: JSON.stringify(data),
   })
   const result = await response.json()
+  console.log("Register response:", result) 
   if (!response.ok) throw new Error(result.message || "Registration failed")
   return result
 }

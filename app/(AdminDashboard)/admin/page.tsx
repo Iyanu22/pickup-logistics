@@ -1,9 +1,10 @@
 import StatCard from "@/components/admin/StatCard"
-// import EarningsCard from "@/components/admin/EarningsCard"
 import FleetCard from "@/components/admin/FleetCard"
-// import RecentCard from "@/components/admin/RecentCard"
-// import SearchCard from "@/components/admin/SearchCard"
-import { AlignJustify,  BadgeDollarSign,  ClipboardCheck,  Search,  UserCheck } from "lucide-react"
+import { AlignJustify,  BadgeDollarSign,  ClipboardCheck,  UserCheck } from "lucide-react"
+import EarningsCard from "@/components/admin/EarningsCard"
+import SearchCard from "@/components/admin/SearchCard"
+import RecentCard from "@/components/admin/RecentCard"
+import ShipmentsTable from "@/components/admin/ShipmentsTable"
 
 export default function AdminPage() {
     const stats = [
@@ -38,17 +39,23 @@ export default function AdminPage() {
     ]
  return(
 
- <><div className="flex gap-4">
+ <div><div className="grid grid-cols-4 gap-4">
          {stats.map((stat) => (
              <StatCard key={stat.label} label={stat.label} value={stat.value} change={stat.change} icon={stat.icon} />
          ))}
 
-     </div><div className="grid grid-cols-2 gap-4 mt-6">
+     </div>
+     <div className="grid grid-cols-2 gap-4 mt-6">
              {/* <EarningsCard /> */}
+             <EarningsCard />
              <FleetCard />
+             <SearchCard />
+             <RecentCard /> 
              {/* <RecentCard /> */}
              {/* <SearchCard /> */}
 
-         </div></>
+         </div>
+         <ShipmentsTable />
+         </div>
  )
 }

@@ -13,6 +13,10 @@ import {
   Settings,
 } from "lucide-react";
 
+interface SideBarProps {
+  onClose?: () => void
+}
+
 const menuLinks = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/admin" },
   { label: "Shipments", icon: Package, href: "/admin/shipments" },
@@ -23,11 +27,12 @@ const menuLinks = [
   { label: "Reports", icon: BarChart2, href: "/admin/reports" },
   { label: "Settings", icon: Settings, href: "/admin/settings" },
 ];
-export default function SideBar() {
+export default function SideBar({ onClose }: SideBarProps) {
   const pathname = usePathname();
   return (
     <div className="w-64 min-h-screen bg-primary-color text-white flex flex-col ">
       {/* logo */}
+      
    
                 <div className="flex flex-col gap-1 px-6 py-6 flex-1">
                 <svg width="100" height="20" viewBox="0 0 187 27" fill="none" xmlns="http://www.w3.org/2000/svg">
