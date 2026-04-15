@@ -28,9 +28,6 @@ const OnboardingPage = () => {
                 prevEl: ".custom-button-prev",
                 nextEl: ".custom-button-next"
             }}
-            onSlideChange={(swiper) => {
-                
-            }}
             loop={true}
             autoplay={{
                 delay: 9000,
