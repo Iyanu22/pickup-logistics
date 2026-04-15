@@ -88,7 +88,7 @@ const TrackShipment = () => {
                     
                     <div className="flex flex-col gap-4">
                         <h4
-                            className="text-subtext heading-2 font-medium"
+                            className="heading-2 font-medium"
                         >
                             Ship Now
                         </h4>
@@ -113,7 +113,7 @@ const TrackShipment = () => {
                     
                     <div className="flex flex-col gap-4">
                         <h4
-                            className="text-subtext heading-2 font-medium"
+                            className="heading-2 font-medium"
                         >
                             Global Shipping
                         </h4>
@@ -138,7 +138,7 @@ const TrackShipment = () => {
                     
                     <div className="flex flex-col gap-4">
                         <h4
-                            className="text-subtext heading-2 font-medium"
+                            className="heading-2 font-medium"
                         >
                            Get a Quick Quote
                         </h4>
