@@ -1,6 +1,8 @@
+import { AnimationGeneratorType } from "motion";
+
 export interface FadeInProps {
     direction: string;
-    type?: string;
+    type: AnimationGeneratorType;
     delay: number;
     duration: number;
 }

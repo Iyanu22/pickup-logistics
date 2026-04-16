@@ -1,6 +1,6 @@
 "use clients";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { MoveLeft } from "lucide-react";
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
@@ -31,15 +31,15 @@ const Steps = () => {
             </div>
             <div className="flex items-center gap-0 mb-8 max-w-2xl mx-auto">
                 {STEPS.map((label, i) => (
-                <>
-                    <div key={i} className={`w-7 h-7 rounded-full flex items-center justify-center text-[18px] font-medium
-                    ${i < step ? 'bg-purple-600 text-white' : i === step ? 'bg-white text-black' : 'bg-white/10 text-white/40'}`}>
-                    {i < step ? '✓' : i + 1}
-                    </div>
-                    {i < STEPS.length - 1 && (
-                    <div className={`flex-1 h-1.5 ${i < step ? 'bg-purple-600' : 'bg-white/15'}`} />
-                    )}
-                </>
+                    <Fragment key={i}>
+                        <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[18px] font-medium
+                        ${i < step ? 'bg-purple-600 text-white' : i === step ? 'bg-white text-black' : 'bg-white/10 text-white/40'}`}>
+                        {i < step ? '✓' : i + 1}
+                        </div>
+                        {i < STEPS.length - 1 && (
+                        <div className={`flex-1 h-1.5 ${i < step ? 'bg-purple-600' : 'bg-white/15'}`} />
+                        )}
+                    </Fragment>
                 ))}
             </div>
         </div>

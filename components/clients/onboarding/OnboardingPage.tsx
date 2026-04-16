@@ -55,7 +55,7 @@ const OnboardingPage = () => {
                         className="flex flex-col gap-7 items-center mt-15.25"
                     >
                         <motion.h2
-                            variants={fadeIn({ direction: "right", type: "", delay: 1, duration: 1 })}
+                            variants={fadeIn({ direction: "right", type: "tween", delay: 1, duration: 1 })}
                             initial="hidden"
                             animate="show"
                             className='text-neutral-color font-bold text-5xl text-center'
@@ -67,7 +67,7 @@ const OnboardingPage = () => {
                         className='flex flex-col gap-4 text-center'
                         >
                             <motion.p
-                                variants={fadeIn({ direction: "right", type: "", delay: 1.5, duration: 1 })}
+                                variants={fadeIn({ direction: "right", type: "tween", delay: 1.5, duration: 1 })}
                                 initial="hidden"
                                 animate="show"
                                 className='text-white font-semibold text-[32px]'
@@ -77,7 +77,7 @@ const OnboardingPage = () => {
                             </motion.p>
 
                             <motion.p
-                                variants={fadeIn({ direction: "right", type: "", delay: 2, duration: 1 })}
+                                variants={fadeIn({ direction: "right", type: "tween", delay: 2, duration: 1 })}
                                 initial="hidden"
                                 animate="show"
                                 className='text-white font-normal text-[20px] px-4 md:px-0'
