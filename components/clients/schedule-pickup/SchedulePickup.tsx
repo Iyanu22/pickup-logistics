@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import BikeIcon from '../../../public/icons/Bike.svg';
 import CarIcon from '../../../public/icons/Car.svg';
 import VanIcon from '../../../public/icons/Van.svg';

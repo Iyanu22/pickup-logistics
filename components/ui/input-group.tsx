@@ -4,7 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
-import { Button } from "./Button"
+import { Button } from "./button"
 import { Input } from "./Input"
 import { Textarea } from "@/components/ui/textarea"
 

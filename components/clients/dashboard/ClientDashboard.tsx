@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { MapPin, Plus, Search } from "lucide-react";
 
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/button";
 import {
   InputGroup,
   InputGroupAddon,
