@@ -35,7 +35,7 @@ const HomePage = () => {
                     className="flex flex-col gap-5 w-full lg:w-218.5 text-center"
                 >
                     <motion.h1
-                        variants={fadeIn({ direction: "up", type: "", delay: 1, duration: 1 })}
+                        variants={fadeIn({ direction: "up", type: "tween", delay: 1, duration: 1 })}
                         initial="hidden"
                         animate={isHeroInView ? "show" : "hidden"}
                         className={`heading-1`}
@@ -44,7 +44,7 @@ const HomePage = () => {
                         <span className="text-accent"> Logistics</span>
                     </motion.h1>
                     <motion.p
-                        variants={fadeIn({ direction: "up", type: "", delay: 1.5, duration: 1 })}
+                        variants={fadeIn({ direction: "up", type: "tween", delay: 1.5, duration: 1 })}
                         initial="hidden"
                         animate={isHeroInView ? "show" : "hidden"}
                         className={`text-white text-[20px]`}
@@ -55,7 +55,7 @@ const HomePage = () => {
                     </motion.p>
                 </div>
                 <motion.div
-                    variants={fadeIn({ direction: "down", type: "", delay: 2, duration: 1 })}
+                    variants={fadeIn({ direction: "down", type: "tween", delay: 2, duration: 1 })}
                     initial="hidden"
                     animate={isHeroInView ? "show" : "hidden"}
                     className={`flex flex-col md:flex-row gap-6 md:gap-10`}

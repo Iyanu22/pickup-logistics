@@ -23,7 +23,7 @@ const WorksSection = () => {
     >
         <div className="flex flex-col gap-2 items-center">
             <motion.h1
-                variants={fadeIn({ direction: "up", type: "", delay: 1, duration: 1 })}
+                variants={fadeIn({ direction: "up", type: "tween", delay: 1, duration: 1 })}
                 initial="hidden"
                 animate={isWorksInView ? "show" : "hidden"}
                 className={`heading-1`}
@@ -40,7 +40,7 @@ const WorksSection = () => {
             `}
         >
             <motion.div 
-                variants={fadeIn({ direction: "down", type: "", delay: 1.5, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 1.5, duration: 1 })}
                 initial="hidden"
                 animate={isWorksInView ? "show" : "hidden"}
                 className="flex flex-col gap-8 items-center"
@@ -69,7 +69,7 @@ const WorksSection = () => {
             </motion.div>
 
             <motion.div
-                variants={fadeIn({ direction: "down", type: "", delay: 1.75, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 1.75, duration: 1 })}
                 initial="hidden"
                 animate={isWorksInView ? "show" : "hidden"} 
                 className="flex flex-col gap-8 items-center"
@@ -98,7 +98,7 @@ const WorksSection = () => {
             </motion.div>
 
             <motion.div 
-                variants={fadeIn({ direction: "down", type: "", delay: 2, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 2, duration: 1 })}
                 initial="hidden"
                 animate={isWorksInView ? "show" : "hidden"}
                 className="flex flex-col gap-8 items-center"

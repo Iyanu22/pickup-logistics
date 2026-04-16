@@ -26,7 +26,7 @@ const ServicesSection = () => {
             className={`max-w-360 w-full flex flex-col gap-3 md:gap-1 `}
         >
             <motion.h1
-                variants={fadeIn({ direction: "up", type: "", delay: 1, duration: 1 })}
+                variants={fadeIn({ direction: "up", type: "tween", delay: 1, duration: 1 })}
                 initial="hidden"
                 animate={isServicesInView ? "show" : "hidden"}
                 className={`heading-1`}
@@ -34,7 +34,7 @@ const ServicesSection = () => {
                 Our core service
             </motion.h1>
             <motion.div
-                variants={fadeIn({ direction: "down", type: "", delay: 1, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 1, duration: 1 })}
                 initial="hidden"
                 animate={isServicesInView ? "show" : "hidden"}
                 className={`flex flex-col lg:flex-row gap-4 items-start justify-between`}
@@ -61,7 +61,7 @@ const ServicesSection = () => {
             `}
         >
             <motion.div
-                variants={fadeIn({ direction: "down", type: "", delay: 1.5, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 1.5, duration: 1 })}
                 initial="hidden"
                 animate={isServicesInView ? "show" : "hidden"}
                 className={`border-2 border-[#FFFFFF33] flex flex-col gap-8
@@ -141,7 +141,7 @@ const ServicesSection = () => {
             </motion.div>
             
             <motion.div
-                variants={fadeIn({ direction: "down", type: "", delay: 2, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 2, duration: 1 })}
                 initial="hidden"
                 animate={isServicesInView ? "show" : "hidden"}
                 className={`border-2 border-[#FFFFFF33] flex flex-col gap-8
@@ -221,7 +221,7 @@ const ServicesSection = () => {
             </motion.div>
 
             <motion.div
-                variants={fadeIn({ direction: "down", type: "", delay: 2.5, duration: 1 })}
+                variants={fadeIn({ direction: "down", type: "tween", delay: 2.5, duration: 1 })}
                 initial="hidden"
                 animate={isServicesInView ? "show" : "hidden"}
                 className={`border-2 border-[#FFFFFF33] flex flex-col gap-8

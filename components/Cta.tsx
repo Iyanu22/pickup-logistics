@@ -19,7 +19,7 @@ const Cta = () => {
     >
         <div className="flex flex-col gap-4 items-center">
             <motion.h1
-                variants={fadeIn({ direction: "up", type: "", delay: 1, duration: 1 })}
+                variants={fadeIn({ direction: "up", type: "tween", delay: 1, duration: 1 })}
                 initial="hidden"
                 animate={isCtaInView ? "show" : "hidden"}
                 className={`heading-1`}
@@ -28,7 +28,7 @@ const Cta = () => {
             </motion.h1>
 
             <motion.p
-                variants={fadeIn({ direction: "up", type: "", delay: 1, duration: 1 })}
+                variants={fadeIn({ direction: "up", type: "tween", delay: 1, duration: 1 })}
                 initial="hidden"
                 animate={isCtaInView ? "show" : "hidden"}
                 className={`text-subtext text-[28px] md:text-center`}
@@ -38,7 +38,7 @@ const Cta = () => {
         </div>
 
         <motion.div
-            variants={fadeIn({ direction: "down", type: "", delay: 2, duration: 1 })}
+            variants={fadeIn({ direction: "down", type: "tween", delay: 2, duration: 1 })}
             initial="hidden"
             animate={isCtaInView ? "show" : "hidden"}
             className={`flex flex-col md:flex-row gap-6 md:gap-4`}
