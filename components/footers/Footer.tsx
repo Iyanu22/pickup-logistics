@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import LogoIcon from '../../public/icons/logo-icon.svg';
 import ShareIcon from '../../public/icons/share-icon.svg';
 import TeamIcon from '../../public/icons/team-icon.svg';

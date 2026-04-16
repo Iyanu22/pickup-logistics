@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { motion, useInView } from "motion/react";
 
 import { fadeIn } from "@/utils/motion";
-import { Button } from "./ui/Button";
+import { Button } from "./ui/button";
 
 const Cta = () => {
     const whyCtaRef = useRef(null);

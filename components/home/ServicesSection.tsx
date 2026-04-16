@@ -7,7 +7,7 @@ import { Check, ChevronRight, Plus } from "lucide-react";
 
 
 import { fadeIn } from '@/utils/motion';
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 
 
 const ServicesSection = () => {

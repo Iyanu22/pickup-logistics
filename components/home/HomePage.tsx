@@ -8,7 +8,7 @@ import GlobalSection from "./GlobalSection";
 import ServicesSection from "./ServicesSection";
 
 import { fadeIn } from '@/utils/motion';
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import Cta from "../Cta";
 import WorksSection from "./WorksSection";
 
