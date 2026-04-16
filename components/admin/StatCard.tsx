@@ -15,13 +15,13 @@ export default function StatCard({
 //   changeColor = "text-white",
 }: StatCardProps) {
   return (
-    <div className="bg-statcard-color rounded-xl px-5 py-4 flex items-center w-full gap-3 min-w-0">
+    <div className="bg-statcard-color rounded-xl px-5 py-4 flex items-center w-full gap-3 min-w-0 overflow-hidden">
       {/* Icon */}
       <div className="w-8 h-8 rounded-sm bg-stat-color flex items-center justify-center  shrink-0">
         <Icon size={20} className="text-white" />
       </div>
 
-      <div className="flex flex-col min-w-0">
+      <div className="flex flex-col min-w-0 overflow-hidden">
         <p className="text-white text-xs">{label}</p>
         <p className="text-2xl text-white font-bold">{value}</p>
 
