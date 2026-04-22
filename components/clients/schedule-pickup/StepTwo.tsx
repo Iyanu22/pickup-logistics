@@ -9,7 +9,6 @@ import {
   FieldSet,
   FieldLegend,
 } from '@/components/ui/field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/Input';
 import { UseFormReturn } from 'react-hook-form';
 import { ShipmentFormData } from './Steps';

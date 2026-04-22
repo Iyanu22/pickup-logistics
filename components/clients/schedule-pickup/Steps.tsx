@@ -8,7 +8,6 @@ import { MoveLeft } from "lucide-react";
 
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
-import StepThree from "./Review";
 import { Button } from '@/components/ui/button';
 import Review from './Review';
 import Checkout from './Checkout';
@@ -54,8 +53,8 @@ const Steps = () => {
     });
 
     const next = async () => {
-        const fields = Object.keys(stepSchemas[step].shape) as (keyof FormData)[]
-        const valid = await form.trigger(fields as any)
+        const fields = Object.keys(stepSchemas[step].shape) as (keyof ShipmentFormData)[]
+        const valid = await form.trigger(fields)
         if (valid) setStep(s => s + 1)
     }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { UseFormReturn } from "react-hook-form";
-import { MapPin, Package, Clock, User, Phone, Truck, Timer, AlertCircle } from "lucide-react";
+import { MapPin, Package, Clock, User,Truck, Timer, AlertCircle } from "lucide-react";
 import { ShipmentFormData } from "./Steps";
 
 interface ReviewProps {

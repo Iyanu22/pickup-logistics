@@ -21,8 +21,7 @@ const SchedulePickup = () => {
             setHide(true);
             return type;
         }
-    },
-    []);
+    },[type]);
 
   return (
     <div className="bg-primary pt-16.25 pb-15.5 flex flex-col gap-10"
