@@ -8,15 +8,29 @@ import CarIcon from '../../../public/icons/Car.svg';
 import VanIcon from '../../../public/icons/Van.svg';
 import TruckIcon from '../../../public/icons/Truck-lg-white.svg';
 import Steps from "./Steps";
+import { useCallback, useState } from "react";
 
 const SchedulePickup = () => {
+    const [hide, setHide] = useState(false);
+    const [type, setType] = useState("");
+
+    const handleType = useCallback((vehicle: string ) => {
+        setType(vehicle);
+
+        if(type === "bike"){
+            setHide(true);
+            return type;
+        }
+    },
+    []);
+
   return (
     <div className="bg-primary pt-16.25 pb-15.5 flex flex-col gap-10"
     >
         {/* Section one */}
         <div 
             className={`max-w-270 w-full mx-auto flex flex-col items-center
-                gap-8 lg:gap-17 px-4 lg:px-10
+                gap-8 lg:gap-17 px-4 lg:px-10 ${hide === false ? "block" : "hidden"}
             `}
         >
             <h2 className="heading-2 text-center w-full lg:w-122.5">
@@ -84,6 +98,7 @@ const SchedulePickup = () => {
                     </div>
 
                     <Button
+                        onClick={() => handleType('bike')}
                         className="text-[24px] font-medium py-5 px-8.5 w-67.5"
                     >
                         Select Motor Bike
@@ -210,6 +225,7 @@ const SchedulePickup = () => {
                     </div>
 
                     <Button
+                        onClick={() => handleType('van')}
                         className="text-[24px] font-medium py-5 px-8.5 w-67.5"
                     >
                         Select Mini Van
@@ -283,7 +299,9 @@ const SchedulePickup = () => {
             </div>
         </div>
 
-        <Steps />
+        <div className={`${hide === true ? 'block': 'hidden'}`}>
+            <Steps />
+        </div>
     </div>
   )
 }
