@@ -43,28 +43,7 @@ export default function RecentCard() {
             })}
           </div>
 
-          {/* Donut chart */}
-          {/* <div className="relative w-32 h-32">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={data}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={40}
-                  outerRadius={55}
-                  dataKey="value"
-                  strokeWidth={0}
-                  stroke="none"
-                />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <p className="text-white text-xs">Drivers</p>
-              <p className="text-white font-bold text-xl">124</p>
-            </div>
-          </div> */}
-
+          
         </div>
       </div>
 

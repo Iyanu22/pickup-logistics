@@ -5,6 +5,7 @@ import EarningsCard from "@/components/admin/EarningsCard"
 import SearchCard from "@/components/admin/SearchCard"
 import RecentCard from "@/components/admin/RecentCard"
 import ShipmentsTable from "@/components/admin/ShipmentsTable"
+import { adminGetShipments } from "@/lib/api/admin"
 
 // ✅ moved outside component - never recreated
 const stats = [

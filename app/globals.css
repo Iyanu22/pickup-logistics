@@ -10,6 +10,7 @@
   --secondary-color: #2F4BB2;
   --accent-color: #F97316;
   --stat-color: #1E3A8A;
+  --shipment-color: #1B2E60;
   --statcard-color: #0E1A39;
   --neutral-color: #F3F4F6;
   --white-color: #ffffff;
@@ -162,6 +163,7 @@
 @theme inline {
   --color-earnings-card-bg: var(--earnings-card-bg);
    --color-stat-color: var(--stat-color);
+   --color-shipment-color: var(--shipment-color);
   --color-statcard-color: var(--statcard-color);
    --color-accent-color: var(--accent-color); 
    --color-primary-color: var(--primary-color); 

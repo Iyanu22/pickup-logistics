@@ -6,21 +6,22 @@ import { InputField } from "@/components/ui/InputField";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, SignupFormData } from "@/lib/validations/signup";
-import  Button from "../ui/AuthButton";
+import Button from "../ui/AuthButton";
 import { registerUser } from "@/lib/api/auth"
 import { useRouter } from "next/navigation"
-// import Navbar from "../Navbar";
 
 type Role = "individual" | "ecommerce" | "smedan";
+
 export default function SignupPage() {
-    const router = useRouter()
+  const router = useRouter()
   const [serverError, setServerError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [role, setRole] = useState<Role>("ecommerce");
-  //new code
+
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
@@ -36,13 +37,13 @@ export default function SignupPage() {
       country: "",
     },
   });
+
   const onSubmit = async (data: SignupFormData) => {
-     setIsLoading(true)
+    setIsLoading(true)
     setServerError("")
 
     try {
-       console.log("Sending data:", data) 
-      // store email for OTP page
+      console.log("Sending data:", data)
       localStorage.setItem("pendingEmail", data.email)
 
       const response = await registerUser({
@@ -53,26 +54,31 @@ export default function SignupPage() {
         phoneNumber: data.phone,
         role: "customer",
       })
-      console.log("API response:", response) 
-      // redirect to OTP page on success
+      console.log("API response:", response)
       router.push("/verify-otp")
 
     } catch (error) {
-      console.log("Error:", error)  
-      setServerError(error instanceof Error ? error.message : "Something went wrong")
+      console.log("Error:", error)
+      // setServerError(error instanceof Error ? error.message : "Something went wrong")
+      const message = error instanceof Error ? error.message : "Something went wrong"
+      if (message.toLowerCase().includes("email")) {
+      setError("email", { message })  // shows under email input
+    } else {
+      setServerError(message)  // shows at top for other errors
+    }
     } finally {
       setIsLoading(false)
     }
   }
+
   return (
     <div className="min-h-screen bg-white">
-      {/* <Navbar /> */}
       <div className="max-w-md mx-auto mt-10 px-4 pb-20">
-        {/* Heading */}
         <h1 className="text-3xl font-bold text-gray-800">Create Account</h1>
         <p className="text-base text-gray-500 mt-1">
           Start managing your shipments more efficiently today.
         </p>
+
         {/* Role Selector */}
         <div className="flex gap-6 mt-4">
           {(["individual", "ecommerce", "smedan"] as Role[]).map((r) => (
@@ -94,51 +100,38 @@ export default function SignupPage() {
             </label>
           ))}
         </div>
-        {/* Form page*/}
-        <form
-          onSubmit={handleSubmit(onSubmit)}
+
+        {/* Form */}
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 mt-6">
           
-          className="flex flex-col gap-4 mt-6"
-        >
-          {/* show server error */}
-      {serverError && (
-        <p className="text-red-500 text-sm text-center mb-4">{serverError}</p>
-      )}
-          <InputField
-            label="Full name"
-            name="fullName"
-            register={register}
-            error={errors.fullName}
-          />
-          <InputField
-            label="Email address"
-            type="email"
-            name="email"
-            register={register}
-            error={errors.email}
-          />
+          {/* Server error */}
+          {serverError && (
+            <p className="text-red-500 text-sm text-center mb-4">{serverError}</p>
+          )}
 
-          <InputField
-            label="Phone number"
-            type="tel"
-            name="phone"
-            register={register}
-            error={errors.phone}
-          />
+          <InputField label="Full name" name="fullName" register={register} error={errors.fullName} />
+          <InputField label="Email address" type="email" name="email" register={register} error={errors.email} />
 
-          <InputField
-            label="Home Address"
-            name="homeAddress"
-            register={register}
-            error={errors.homeAddress}
-          />
-          <InputField
-            label="Zip or postal code"
-            name="zipCode"
-            register={register}
-            error={errors.zipCode}
-          />
-          {/* Dropdown List for Country */}
+          {/* ✅ Phone with hint text - no stray closing div */}
+          <div className="flex flex-col gap-1">
+            <InputField
+              label="Phone number"
+              type="tel"
+              name="phone"
+              register={register}
+              error={errors.phone}
+            />
+            {!errors.phone && (
+              <p className="text-xs text-gray-400">
+                Format: +23480000000 (include country code)
+              </p>
+            )}
+          </div>
+
+          <InputField label="Home Address" name="homeAddress" register={register} error={errors.homeAddress} />
+          <InputField label="Zip or postal code" name="zipCode" register={register} error={errors.zipCode} />
+
+          {/* Country Dropdown */}
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-700">
               Select your country
@@ -152,54 +145,50 @@ export default function SignupPage() {
               <option value="us">United States</option>
               <option value="uk">United Kingdom</option>
             </select>
+            {errors.country && (
+              <p className="text-red-500 text-xs">{errors.country.message}</p>
+            )}
           </div>
-          <InputField
-            label="Enter password"
-            type="password"
-            name="password"
-            register={register}
-            error={errors.password}
-          />
-          <InputField
-            label="Confirm password"
-            type="password"
-            name="confirmPassword"
-            register={register}
-            error={errors.confirmPassword}
-          />
-         
-          {/* Terms and Conditions */}
-          <label className="flex items-center gap-2 text-xs text-gray-500">
-            <input
-              type="checkbox"
-              {...register("terms")}
-              className="accent-orange-500"
-            />
-            I agree to the{" "}
-            <a href="#" className="text-accent-color underline">
-              Terms of Service
-            </a>{" "}
-            and{" "}
-            <a href="#" className="text-accent-color underline">
-              Privacy Policy
-            </a>
-          </label>
-          {errors.terms && (
-            <p className="text-red-500 text-xs">{errors.terms.message}</p>
-          )}
+
+          <InputField label="Enter password" type="password" name="password" register={register} error={errors.password} />
+          <InputField label="Confirm password" type="password" name="confirmPassword" register={register} error={errors.confirmPassword} />
+
+          {/* Terms */}
+          <div className="flex flex-col gap-1">
+            <label className="flex items-center gap-2 text-xs text-gray-500">
+              <input
+                type="checkbox"
+                {...register("terms")}
+                className="accent-orange-500"
+              />
+              I agree to the{" "}
+              <a href="#" className="text-accent-color underline">Terms of Service</a>
+              {" "}and{" "}
+              <a href="#" className="text-accent-color underline">Privacy Policy</a>
+            </label>
+            {errors.terms && (
+              <p className="text-red-500 text-xs">{errors.terms.message}</p>
+            )}
+          </div>
+
           {/* Submit Button */}
-          <Button label="Create Account" type="submit" variant="primary" fullWidth isLoading={isLoading}
-  loadingText="Creating account..."/>
-          {/* <button className="w-full bg-accent-color text-white-color py-1.5 rounded-md font-medium hover:bg-orange-600 transition cursor-pointer">
-            Create Account
-          </button> */}
-          {/* horizontal line */}
+          <Button
+            label="Create Account"
+            type="submit"
+            variant="primary"
+            fullWidth
+            isLoading={isLoading}
+            loadingText="Creating account..."
+          />
+
+          {/* Divider */}
           <div className="flex items-center gap-3 text-xs text-gray-400">
-            <hr className="flex-1 border-accent-color" /> OR CONTINUE WITH{" "}
+            <hr className="flex-1 border-accent-color" /> OR CONTINUE WITH
             <hr className="flex-1 border-accent-color" />
           </div>
-          {/* button for google */}
-          <button className="w-full border-2 border-accent-color rounded-md py-1.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 overflow-hidden">
+
+          {/* Google button */}
+          <button className="w-full border-2 border-accent-color rounded-md py-1.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50">
             <Image
               src="https://www.google.com/favicon.ico"
               width={16}
@@ -208,13 +197,15 @@ export default function SignupPage() {
             />
             Google
           </button>
-          {/* link for login */}
+
+          {/* Login link */}
           <p className="text-center text-sm">
             Already have an account?{" "}
-            <Link href="./login" className=" text-accent-color">
+            <Link href="/login" className="text-accent-color">
               log in here
             </Link>
           </p>
+
         </form>
       </div>
     </div>
