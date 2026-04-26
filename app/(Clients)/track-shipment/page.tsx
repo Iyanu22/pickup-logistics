@@ -1,12 +1,5 @@
-import TrackShipment from '@/components/clients/track-shipment/TrackShipment'
-import React from 'react'
+import TrackShipment from "@/components/clients/track-shipment/TrackShipment"
 
-const page = () => {
-  return (
-    <div>
-        <TrackShipment />
-    </div>
-  )
+export default function TrackShipmentPage() {
+  return <TrackShipment />
 }
-
-export default page

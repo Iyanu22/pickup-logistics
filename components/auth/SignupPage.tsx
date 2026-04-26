@@ -9,6 +9,7 @@ import { signupSchema, SignupFormData } from "@/lib/validations/signup";
 import Button from "../ui/AuthButton";
 import { registerUser } from "@/lib/api/auth"
 import { useRouter } from "next/navigation"
+import { ArrowLeft } from "lucide-react"
 
 type Role = "individual" | "ecommerce" | "smedan";
 
@@ -45,6 +46,7 @@ export default function SignupPage() {
     try {
       console.log("Sending data:", data)
       localStorage.setItem("pendingEmail", data.email)
+      localStorage.setItem("pendingRole", "user")
 
       const response = await registerUser({
         fullName: data.fullName,
@@ -58,29 +60,41 @@ export default function SignupPage() {
       router.push("/verify-otp")
 
     } catch (error) {
-      console.log("Error:", error)
-      // setServerError(error instanceof Error ? error.message : "Something went wrong")
-      const message = error instanceof Error ? error.message : "Something went wrong"
-      if (message.toLowerCase().includes("email")) {
-      setError("email", { message })  // shows under email input
+       const message = error instanceof Error ? error.message : "Something went wrong"
+
+    if (message.toLowerCase().includes("email")) {
+      setError("email", { message })
+    } else if (message.toLowerCase().includes("phone")) {
+      setError("phone", { message })
+    } else if (message.toLowerCase().includes("name")) {
+      setError("fullName", { message })
+    } else if (message.toLowerCase().includes("password")) {
+      setError("password", { message })
     } else {
-      setServerError(message)  // shows at top for other errors
+      setServerError(message)
     }
-    } finally {
-      setIsLoading(false)
-    }
+  } finally {
+    setIsLoading(false)
   }
+}
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-md mx-auto mt-10 px-4 pb-20">
-        <h1 className="text-3xl font-bold text-gray-800">Create Account</h1>
-        <p className="text-base text-gray-500 mt-1">
+    <div className="bg-white">
+      <Link 
+  href="/signup" 
+  className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 mb-6"
+>
+  <ArrowLeft size={16} />
+  Back
+</Link>
+      <div className="w-full pb-20">
+        <h1 className="text-3xl font-bold text-gray-800 text-center">Create Account</h1>
+        <p className="text-base text-gray-500 mt-1 text-center">
           Start managing your shipments more efficiently today.
         </p>
 
         {/* Role Selector */}
-        <div className="flex gap-6 mt-4">
+        <div className="flex gap-6 mt-4 justify-center">
           {(["individual", "ecommerce", "smedan"] as Role[]).map((r) => (
             <label
               key={r}
@@ -138,7 +152,7 @@ export default function SignupPage() {
             </label>
             <select
               {...register("country")}
-              className="border-2 border-black rounded-md px-3 h-10"
+              className="border-2 border-black rounded-md px-3 py-2 pr-8 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent-color"
             >
               <option value="">Select your country</option>
               <option value="ng">Nigeria</option>

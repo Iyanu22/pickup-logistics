@@ -16,12 +16,9 @@ const SchedulePickup = () => {
 
     const handleType = useCallback((vehicle: string ) => {
         setType(vehicle);
-
-        if(type === "bike"){
-            setHide(true);
-            return type;
-        }
-    },[type]);
+        setHide(true);
+        
+    },[]);
 
   return (
     <div className="bg-primary pt-16.25 pb-15.5 flex flex-col gap-10"
@@ -97,7 +94,7 @@ const SchedulePickup = () => {
                     </div>
 
                     <Button
-                        onClick={() => handleType('bike')}
+                        onClick={() => handleType('motorcycle')}
                         className="text-[24px] font-medium py-5 px-8.5 w-67.5"
                     >
                         Select Motor Bike
@@ -160,7 +157,7 @@ const SchedulePickup = () => {
 
                     </div>
 
-                    <Button
+                    <Button onClick={() => handleType('car')}
                         className="text-[24px] font-medium py-5 px-8.5 w-67.5"
                     >
                         Select Car
@@ -287,7 +284,7 @@ const SchedulePickup = () => {
 
                     </div>
 
-                    <Button
+                    <Button onClick={() => handleType('truck')}
                         className="text-[24px] font-medium py-5 px-8.5 w-67.5"
                     >
                         Select Truck
@@ -299,7 +296,9 @@ const SchedulePickup = () => {
         </div>
 
         <div className={`${hide === true ? 'block': 'hidden'}`}>
-            <Steps />
+            <div className={`${hide === true ? 'block': 'hidden'}`}>
+  <Steps vehicleType={type} />  {/* ✅ pass type here */}
+</div>
         </div>
     </div>
   )

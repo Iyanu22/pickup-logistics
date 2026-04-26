@@ -3,7 +3,7 @@ import Link from "next/link"
 export default function CheckMail() {
    
         return(
-             <div className="min-h-screen bg-white">
+             <div className=" bg-white">
       {/* <Navbar /> */}
       <div className="max-w-md mx-auto mt-10 px-4 pb-20">
         {/* Heading */}

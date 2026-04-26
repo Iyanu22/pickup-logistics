@@ -36,7 +36,7 @@ export function InputField<T extends FieldValues>({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 translate-y-0.5 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 top-1/3 translate-y-0.3 text-gray-400 hover:text-gray-600"
           >
             {showPassword ? <Eye size={16}/>:<EyeOff size={16}/>}
           </button>

@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+
+import NavLogo from '../public/icons/logo_black.svg'
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -44,10 +46,10 @@ export default function Navbar() {
             href="/"
           >
             <Image
-              src="/images/logo.png"
+              src={NavLogo}
               alt="LogisticsPro_logo"
               width={120}
-              height={40}
+              height={100}
               className="w-auto h-auto shrink-0"
               priority
             />

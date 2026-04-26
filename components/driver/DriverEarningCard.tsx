@@ -22,8 +22,13 @@ const data = [
 
 // ✅ formats numbers as ₦40k ₦20k etc
 const formatYAxis = (value: number) => `₦${value / 1000}0k`
+interface DriverEarningsCardProps {
+  stats?: {
+    earningsToday?: number
+  } | null
+}
 
-export default function DriverEarningsCard() {
+export default function DriverEarningsCard({ stats }: DriverEarningsCardProps) {
   return (
     <div className="overflow-hidden rounded-xl">
 

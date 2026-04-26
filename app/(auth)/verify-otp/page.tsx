@@ -4,6 +4,7 @@ import OtpInput from "@/components/auth/OtpInput"
 import { useState } from "react"
 import { verifyOtp, resendOtp } from "@/lib/api/auth"
 import { useRouter } from "next/navigation"
+import { BASE_URL } from "@/lib/api/config" 
 
 export default function OTPPage() {
   const router = useRouter()
@@ -24,23 +25,83 @@ export default function OTPPage() {
     setOtp(otpValue)
   }
 
-  const handleSubmit = async () => {
-    if (otp.length < 6) {
-      setServerError("Please enter all 6 digits")
+ const handleSubmit = async () => {
+    console.log("=== DEBUG ===")
+  console.log("pendingEmail:", localStorage.getItem("pendingEmail"))
+  console.log("pendingRole:", localStorage.getItem("pendingRole"))
+  console.log("driverProfileData:", localStorage.getItem("driverProfileData"))
+  console.log("=============")
+
+  if (otp.length < 6) {
+    setServerError("Please enter all 6 digits")
+    return
+  }
+  setIsLoading(true)
+  setServerError("")
+
+  try {
+    const otpResponse = await verifyOtp({ email, otp })
+    console.log("OTP response:", otpResponse)
+
+    // ✅ token is directly on otpResponse
+    const token = otpResponse.token
+    console.log("Token:", token)
+
+    if (!token) {
+      setServerError("Verification failed - no token received")
       return
     }
-    setIsLoading(true)
-    setServerError("")
-    try {
-      await verifyOtp({ email, otp })
-      router.push("/login")
-    } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Invalid OTP")
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
+    // ✅ store token immediately
+    localStorage.setItem("token", token)
+
+    const role = localStorage.getItem("pendingRole") || "user"
+    console.log("Role:", role)
+
+    if (role === "driver") {
+      const driverProfileData = localStorage.getItem("driverProfileData")
+      console.log("Driver profile data:", driverProfileData)
+
+      if (driverProfileData) {
+        const profileData = JSON.parse(driverProfileData)
+
+        const response = await fetch(`${BASE_URL}/api/v1/drivers`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,  // ✅ use token directly
+          },
+          body: JSON.stringify(profileData),
+        })
+
+        const result = await response.json()
+        console.log("Driver profile result:", result)
+
+        if (response.ok) {
+          console.log("Driver profile created successfully ✅")
+          localStorage.removeItem("driverProfileData")
+        } else {
+          console.log("Failed to create driver profile:", result.message)
+        }
+      }
+
+      // ✅ always redirect to driver login
+      localStorage.removeItem("pendingRole")
+      localStorage.removeItem("pendingEmail")
+      router.push("/login/driver")
+
+    } else {
+      localStorage.removeItem("pendingRole")
+      localStorage.removeItem("pendingEmail")
+      router.push("/login/user")
+    }
+
+  } catch (error) {
+    setServerError(error instanceof Error ? error.message : "Invalid OTP")
+  } finally {
+    setIsLoading(false)
+  }
+}
   const handleResend = async () => {
     try {
       await resendOtp({ email })

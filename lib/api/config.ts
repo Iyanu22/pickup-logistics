@@ -43,4 +43,16 @@ export const endpoints = {
   adminLogin: "/api/v1/admin/auth/login",
   adminGetShipments: "/api/v1/admin/shipments",
   adminGetShipment: (shipmentId: string) => `/api/v1/admin/shipments/${shipmentId}`,
+
+  // Add to your existing endpoints object
+driverEndpoints: {
+  create: "/api/v1/drivers",
+  list: "/api/v1/drivers",
+  myProfile: "/api/v1/drivers/me",
+  myAvailability: "/api/v1/drivers/me/availability",
+  getById: (id: string) => `/api/v1/drivers/${id}`,
+  updateById: (id: string) => `/api/v1/drivers/${id}`,
+  deleteById: (id: string) => `/api/v1/drivers/${id}`,
+  metrics: (userId: string) => `/api/v1/drivers/${userId}/metrics`,
+}
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "../ui/button";
-import LogoIcon from '../../public/icons/logo-icon.svg';
+import LogoIcon from '../../public/icons/Logo.svg';
 import ShareIcon from '../../public/icons/share-icon.svg';
 import TeamIcon from '../../public/icons/team-icon.svg';
 import MailIcon from '../../public/icons/mail-icon.svg';
@@ -29,11 +29,7 @@ const Footer = () => {
                             src={LogoIcon}
                             alt="Pickup Logistics Logo"
                         />
-                        <h2
-                            className="text-neutral-color heading-2"
-                        >
-                            LogisticsPro
-                        </h2>
+                       
                     </div>
 
                     <p 

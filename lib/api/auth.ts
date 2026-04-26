@@ -1,7 +1,7 @@
 // lib/api/auth.ts
-import { BASE_URL, endpoints } from "./config"
+import { BASE_URL } from "./config"
 
-// Register
+// ✅ Register a new user
 export async function registerUser(data: {
   fullName: string
   email: string
@@ -18,82 +18,91 @@ export async function registerUser(data: {
   phoneNumber2?: string
   role: string
 }) {
-  const response = await fetch(`${BASE_URL}${endpoints.register}`, {
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
-  console.log("Register response:", result) 
+  console.log("Register response:", result)
   if (!response.ok) throw new Error(result.message || "Registration failed")
   return result
 }
 
-// Login
+// ✅ Login user
 export async function loginUser(data: {
   email: string
   password: string
 }) {
-  const response = await fetch(`${BASE_URL}${endpoints.login}`, {
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.message || "Login failed")
+  console.log("Login response:", result)
+  if (!response.ok) {
+    // ✅ throw with API message
+    throw new Error(result.message || result.error || "Invalid email or password")
+  }
+
   return result
 }
 
-// Verify OTP
+// ✅ Verify OTP
 export async function verifyOtp(data: {
   email: string
   otp: string
 }) {
-  const response = await fetch(`${BASE_URL}${endpoints.verifyOtp}`, {
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/verifyOtp`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
+  console.log("Verify OTP response:", result)
   if (!response.ok) throw new Error(result.message || "OTP verification failed")
   return result
 }
 
-// Resend OTP
+// ✅ Resend OTP
 export async function resendOtp(data: { email: string }) {
-  const response = await fetch(`${BASE_URL}${endpoints.resendOtp}`, {
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/resendOtp`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
+  console.log("Resend OTP response:", result)
   if (!response.ok) throw new Error(result.message || "Failed to resend OTP")
   return result
 }
 
-// Forgot Password
+// ✅ Forgot password
 export async function forgotPassword(data: { email: string }) {
-  const response = await fetch(`${BASE_URL}${endpoints.forgotPassword}`, {
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/forgotPassword`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
+  console.log("Forgot password response:", result)
   if (!response.ok) throw new Error(result.message || "Failed to send reset email")
   return result
 }
 
-// Reset Password
+// ✅ Reset password
 export async function resetPassword(token: string, data: {
   password: string
   confirmPassword: string
 }) {
-  const response = await fetch(`${BASE_URL}${endpoints.resetPassword(token)}`, {
-    method: "POST",
+  const response = await fetch(`${BASE_URL}/api/v1/users/auth/resetPassword/${token}`, {
+    method: "PATCH",   // ✅ PATCH not POST
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
   const result = await response.json()
+  console.log("Reset password response:", result)
   if (!response.ok) throw new Error(result.message || "Failed to reset password")
   return result
 }

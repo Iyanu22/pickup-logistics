@@ -78,7 +78,7 @@ const StepOne = ({ form }: { form: UseFormReturn<ShipmentFormData> }) => {
 
         <Controller name="timeWindow" control={control} render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel className="text-white/80">Vehicle type</FieldLabel>
+            <FieldLabel className="text-white/80">Pickup Time</FieldLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value}>
               <SelectTrigger aria-invalid={fieldState.invalid} className={inputClass}>
                 <SelectValue placeholder="Select Time window" />

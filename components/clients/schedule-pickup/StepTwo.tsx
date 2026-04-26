@@ -34,8 +34,16 @@ const StepTwo = ({ form }: { form: UseFormReturn<ShipmentFormData> }) => {
         <Controller name="weight" control={control} render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel htmlFor={field.name} className="text-white/80">Weight (kg)</FieldLabel>
-            <Input {...field} id={field.name} type="number" step="0.1"
-              aria-invalid={fieldState.invalid} placeholder="0.0" className={inputClass} />
+            <Input 
+      {...field}
+      onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}  // ✅ convert to number
+      id={field.name} 
+      type="number" 
+      step="0.1"
+      aria-invalid={fieldState.invalid} 
+      placeholder="0.0" 
+      className={inputClass} 
+    />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )} />
@@ -43,8 +51,16 @@ const StepTwo = ({ form }: { form: UseFormReturn<ShipmentFormData> }) => {
         <Controller name="quantity" control={control} render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel htmlFor={field.name} className="text-white/80">Quantity</FieldLabel>
-            <Input {...field} id={field.name} type="number" step="1"
-              aria-invalid={fieldState.invalid} placeholder="0" className={inputClass} />
+            <Input
+      {...field}
+      onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}  // ✅ convert to integer
+      id={field.name}
+      type="number"
+      step="1"
+      aria-invalid={fieldState.invalid}
+      placeholder="0"
+      className={inputClass}
+    />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )} />

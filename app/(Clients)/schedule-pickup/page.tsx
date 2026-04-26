@@ -1,11 +1,5 @@
-import SchedulePickup from '@/components/clients/schedule-pickup/SchedulePickup'
+import SchedulePickup from "@/components/clients/schedule-pickup/SchedulePickup"
 
-const page = () => {
-  return (
-    <div>
-        <SchedulePickup />
-    </div>
-  )
+export default function SchedulePickupPage() {
+  return <SchedulePickup />
 }
-
-export default page
