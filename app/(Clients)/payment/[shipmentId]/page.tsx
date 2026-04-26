@@ -1,4 +1,3 @@
-// app/(Clients)/payment/[shipmentId]/page.tsx
 "use client"
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
@@ -11,10 +10,16 @@ export default function PaymentPage() {
   const [paymentSuccess, setPaymentSuccess] = useState(false)
   const [paymentError, setPaymentError] = useState("")
 
-  // ✅ get amount from localStorage or URL params
-  const amount = parseInt(localStorage.getItem("shipmentPrice") || "0")
+  // ✅ initialize directly - no useEffect needed
+  const [amount] = useState(() => {
+    if (typeof window !== "undefined") {
+      return parseInt(localStorage.getItem("shipmentPrice") || "0")
+    }
+    return 0
+  })
 
   const handleSuccess = () => {
+    console.log("Payment successful!")
     setPaymentSuccess(true)
     localStorage.removeItem("shipmentPrice")
     setTimeout(() => router.push("/dashboard"), 3000)
@@ -53,12 +58,16 @@ export default function PaymentPage() {
           </p>
         )}
 
-        <PaymentForm
-          shipmentId={params.shipmentId as string}
-          amount={amount}
-          onSuccess={handleSuccess}
-          onError={handleError}
-        />
+        {amount > 0 ? (
+          <PaymentForm
+            shipmentId={params.shipmentId as string}
+            amount={amount}
+            onSuccess={handleSuccess}
+            onError={handleError}
+          />
+        ) : (
+          <p className="text-white text-center">Loading payment details...</p>
+        )}
       </div>
     </div>
   )

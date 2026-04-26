@@ -1,48 +1,70 @@
-// components/driver/AvailabilityCard.tsx
 "use client"
 import { useState } from "react"
-import { WifiOff, Search } from "lucide-react"
+import { updateAvailability } from "@/lib/api/driver"
+import CardHeader from "./DriverCardHeader"
+import { Notebook } from "lucide-react"
 
 export default function AvailabilityCard() {
-  const [isOnline, setIsOnline] = useState(false)
+  const [isAvailable, setIsAvailable] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
+
+  const handleToggle = async () => {
+    setIsLoading(true)
+    setError("")
+    try {
+      const newStatus = !isAvailable
+      await updateAvailability(newStatus)
+      setIsAvailable(newStatus)
+      console.log("Availability updated:", newStatus)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to update")
+      console.error(error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
-    <div className="bg-statcard-color rounded-xl p-4">
-      
-      {/* Availability toggle */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <WifiOff size={16} className="text-gray-400" />
-          <span className="text-white text-sm font-medium">Availability</span>
-        </div>
-        {/* Toggle switch */}
-        <button
-          onClick={() => setIsOnline(!isOnline)}
-          className={`w-12 h-6 rounded-full transition-colors relative ${
-            isOnline ? "bg-accent-color" : "bg-gray-600"
-          }`}
-        >
-          <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
-            isOnline ? "translate-x-6" : "translate-x-0.5"
-          }`} />
-        </button>
+    <div className="overflow-hidden">
+      <div className="bg-white px-4 py-0.5">
+        <CardHeader
+          title="Availability"
+          icon={Notebook}
+          iconColor="text-blue-500"
+          textColor="text-statcard-color"
+          showChevron={false}
+        />
       </div>
 
-      {/* Search + Go Online */}
-      <div className="flex items-center gap-2">
-        <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg flex-1">
-          <Search size={14} className="text-gray-400" />
-          <input
-            type="text"
-            placeholder="Search by shipment ID..."
-            className="bg-transparent text-xs text-white placeholder-gray-400 outline-none w-full"
-          />
-        </div>
-        <button className="bg-accent-color text-white text-xs px-4 py-2 rounded-lg font-medium whitespace-nowrap">
-          Go Online
-        </button>
-      </div>
+      <div className="bg-statcard-color px-4 py-4 flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-white font-medium">
+              {isAvailable ? "Online" : "Offline"}
+            </p>
+            <p className="text-gray-400 text-xs">
+              {isAvailable ? "You are available for deliveries" : "You are not available"}
+            </p>
+          </div>
 
+          {/* ✅ Toggle switch */}
+          <button
+            onClick={handleToggle}
+            disabled={isLoading}
+            className={`w-14 h-7 rounded-full transition-colors duration-300 relative
+              ${isAvailable ? "bg-accent-color" : "bg-gray-600"}
+              disabled:opacity-50 cursor-pointer`}
+          >
+            <span className={`absolute top-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-300
+              ${isAvailable ? "translate-x-7" : "translate-x-0.5"}`}
+            />
+          </button>
+        </div>
+
+        {error && <p className="text-red-500 text-xs">{error}</p>}
+        {isLoading && <p className="text-gray-400 text-xs">Updating...</p>}
+      </div>
     </div>
   )
 }

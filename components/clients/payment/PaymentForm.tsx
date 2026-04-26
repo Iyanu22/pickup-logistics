@@ -8,7 +8,7 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js"
-import { initiatePayment, updatePaymentStatus, getPaymentByShipment } from "@/lib/api/payments"
+import { initiatePayment, updatePaymentStatus } from "@/lib/api/payments"
 import { Loader2 } from "lucide-react"
 
 
@@ -39,51 +39,29 @@ const CheckoutForm = ({ shipmentId, amount, onSuccess, onError }: PaymentFormPro
     let clientSecret = ""
     let paymentId = ""
 
-    try {
-      // ✅ Try to initiate new payment
-      const paymentData = await initiatePayment(shipmentId, {
-        amount: amount,
-        currency: "NGN",
-        method: "card",
-      })
+    // ✅ just try to initiate payment
+    const paymentData = await initiatePayment(shipmentId, {
+      amount: amount,
+      currency: "NGN",
+      method: "card",
+    })
 
-      console.log("Full payment data:", JSON.stringify(paymentData, null, 2))
+    console.log("Full payment data:", JSON.stringify(paymentData, null, 2))
 
-      clientSecret = paymentData.data?.clientSecret ||
-                     paymentData.data?.client_secret ||
-                     paymentData.data?.payment?.clientSecret ||
-                     paymentData.data?.payment?.client_secret || ""
+    clientSecret = paymentData.data?.clientSecret ||
+                   paymentData.data?.client_secret ||
+                   paymentData.data?.payment?.clientSecret ||
+                   paymentData.data?.payment?.client_secret || ""
 
-      paymentId = paymentData.data?.paymentId ||
-                  paymentData.data?.payment?._id ||
-                  paymentData.data?._id || ""
-
-    } catch (initError) {
-      // ✅ if payment already exists get existing one
-      if (initError instanceof Error && initError.message.includes("already exists")) {
-        console.log("Payment exists - fetching existing payment...")
-
-        const existingPayment = await getPaymentByShipment(shipmentId)
-        console.log("Existing payment:", JSON.stringify(existingPayment, null, 2))
-
-        clientSecret = existingPayment.data?.clientSecret ||
-                       existingPayment.data?.client_secret ||
-                       existingPayment.data?.payment?.clientSecret ||
-                       existingPayment.data?.payment?.client_secret || ""
-
-        paymentId = existingPayment.data?.paymentId ||
-                    existingPayment.data?.payment?._id ||
-                    existingPayment.data?._id || ""
-      } else {
-        throw initError
-      }
-    }
+    paymentId = paymentData.data?.paymentId ||
+                paymentData.data?.payment?._id ||
+                paymentData.data?._id || ""
 
     console.log("clientSecret:", clientSecret)
     console.log("paymentId:", paymentId)
 
     if (!clientSecret) {
-      throw new Error("No client secret received")
+      throw new Error("No client secret received — contact backend developer")
     }
 
     // ✅ Confirm payment with Stripe
@@ -103,14 +81,20 @@ const CheckoutForm = ({ shipmentId, amount, onSuccess, onError }: PaymentFormPro
 
     if (paymentIntent?.status === "succeeded") {
       await updatePaymentStatus(paymentId, {
-        status: "completed",
+        status: "success",
         stripePaymentIntentId: paymentIntent.id,
       })
       onSuccess()
     }
 
   } catch (error) {
-    onError(error instanceof Error ? error.message : "Payment failed")
+    const message = error instanceof Error ? error.message : "Payment failed"
+    // ✅ handle already exists error gracefully
+    if (message.includes("already exists")) {
+      onError("Payment already initiated for this shipment. Please contact support or create a new shipment.")
+    } else {
+      onError(message)
+    }
   } finally {
     setIsLoading(false)
   }
@@ -121,6 +105,7 @@ const CheckoutForm = ({ shipmentId, amount, onSuccess, onError }: PaymentFormPro
       <div className="border-2 border-white/20 rounded-xl p-4 bg-white/5">
         <CardElement
           options={{
+            hidePostalCode: true,
             style: {
               base: {
                 fontSize: "16px",

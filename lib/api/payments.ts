@@ -25,7 +25,7 @@ export async function initiatePayment(shipmentId: string, data: {
 
 // ✅ Update payment status
 export async function updatePaymentStatus(paymentId: string, data: {
-  status: string
+  status: "success" | "failed" 
   stripePaymentIntentId?: string
 }) {
   const response = await fetch(`${BASE_URL}/api/v1/payments/${paymentId}/status`, {

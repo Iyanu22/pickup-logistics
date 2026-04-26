@@ -33,44 +33,50 @@ export default function DriverLoginForm() {
 
   try {
     const response = await loginUser(data)
-    console.log("Driver login response:", response)
-
-    // ✅ get token from response
     const token = response.token || response.data?.token
-    console.log("Token:", token)  // ✅ check token exists
 
     if (!token) {
       setServerError("Login failed - no token received")
       return
     }
 
-    // ✅ store token first
     localStorage.setItem("token", token)
 
-    // ✅ check driver profile using token directly
+    // ✅ store user data
+    const user = response.data?.user
+    if (user) {
+      localStorage.setItem("userId", user._id || user.id)
+      localStorage.setItem("user", JSON.stringify(user))
+    }
+
+    // ✅ check driver profile
     const profileResponse = await fetch(`${BASE_URL}/api/v1/drivers/me`, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,  // ✅ use token directly not from localStorage
+        Authorization: `Bearer ${token}`,
       }
     })
 
-    console.log("Profile response status:", profileResponse.status)  // ✅ check status
+    console.log("Profile status:", profileResponse.status)
+    const profileResult = await profileResponse.json()
+    console.log("Profile result:", profileResult)
 
-    if (profileResponse.status === 403 || profileResponse.status === 404) {
+    if (profileResponse.status === 403) {
       setServerError("You don't have a driver account. Redirecting to signup...")
-      setTimeout(() => {
-        router.push("/signup/driver")
-      }, 2000)
-    } else if (profileResponse.ok) {
-      router.push("/driver")
-    } else {
-      // ✅ handle other status codes
-      setServerError("Something went wrong. Please try again.")
+      setTimeout(() => router.push("/signup/driver"), 2000)
+      return
     }
 
+    if (profileResponse.ok) {
+      // ✅ store driver profile data
+      localStorage.setItem("driverProfile", JSON.stringify(profileResult.data))
+      router.push("/driver")
+      return
+    }
+
+    setServerError("Something went wrong. Please try again.")
+
   } catch (error) {
-    console.log("Error:", error)
     if (error instanceof Error) {
       setServerError(error.message)
     } else {
